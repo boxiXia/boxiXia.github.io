@@ -83,6 +83,12 @@ Visible-reachable coverage, η = μ(W<sub>VR</sub>) / μ(W<sub>R</sub>), is the 
 
 {{< stat from="38%" to="97%" caption="Visible-reachable coverage on this platform with two camera modules, fixed versus actuated." >}}
 
+## Camera Count and Articulation
+
+We compared six layouts on this robot: one, two or three camera modules, each either fixed or actuated. For seeing one target, moving the cameras matters far more than adding them. Once actuated, a single module already sees 95% of the reachable workspace, and a second or third adds less than 4%. For watching two targets at once, the count matters. One camera has to fit both targets in a single view, so its pairwise coverage drops as the targets move apart. Two independently actuated cameras each hold their own view, and their pairwise coverage stays near 95% at every separation. A third module raises it only to 97%, while adding 0.58&nbsp;kg, two gimbal DoF and $600 of hardware, so the robot uses two.
+
+{{< fig src="camera-count.png" wide="true" label="Camera configurations" caption="(a) Visible-reachable workspace with one, two and three camera modules. Green is visible with the cameras fixed, orange only when they move, and blue is never seen; shade is the reachability index. Headings give fixed-to-actuated coverage and pairwise coverage. (b) Pairwise coverage against the distance between the two targets, actuated (solid) and fixed (dotted)." alt="Workspace maps for one, two and three cameras, and a plot of pairwise coverage against target separation" >}}
+
 ## Six Embodiments
 
 Under one common geometric evaluation, every external platform shows a gap between what the arms can reach and what the cameras can see. An actuated neck closes more of it than a fixed head. Cameras that share a neck still look in one direction, so concurrent views of two separated regions stay limited.
@@ -147,6 +153,12 @@ We deployed the adopted configuration on the physical robot. With targets in rea
 
 {{< clip src="walk-continuous" manual="true" speed="2" wide="true" label="One unbroken take" caption="About five minutes of walking without a cut, shown at twice speed with both synchronized camera views in one frame. Press play to watch with sound." alt="Duke Humanoid v2 walking continuously, two camera views side by side" >}}
 
+## Application: Planetary Greenhouses
+
+In a [workshop paper at Humanoids 2026](/publications/2026-greenhouse-workshop/), the VRW decides where the robot stands to transplant seedlings in a simulated lunar or Martian greenhouse. With actuated cameras, the robot moved both seedlings at once without walking in 96% of runs, and needed 31% to 54% less time and 54% to 66% less energy per transplant than with fixed cameras, at Earth, Mars and Moon gravity.
+
+<figure class="fig bleed"><a href="/publications/2026-greenhouse-workshop/"><img src="/publications/2026-greenhouse-workshop/teaser.png" alt="Lunar transplant with fixed and actuated cameras, the greenhouse aisle, savings per gravity and a top view of the workspace" loading="lazy" decoding="async"></a><figcaption><strong>One lunar transplant.</strong> With fixed cameras (top) the robot walked back to see the seedlings and moved them one at a time; with actuated cameras (bottom) it turned its cameras and moved both at once.</figcaption></figure>
+
 ## Video
 
 {{< youtube tKMAzhqL58o >}}
@@ -162,6 +174,7 @@ RealSense interviewed us about Duke Humanoid v2: [watch on YouTube](https://yout
 - [PDF](https://arxiv.org/pdf/2609.08905)
 - [Code](https://github.com/generalroboticslab/duke_humanoid_v2)
 - [Open-source hardware](https://generalroboticslab.github.io/Duke_Humanoid_V2_OpenSource/)
+- [Workshop paper: seedling transplanting in planetary greenhouses](/publications/2026-greenhouse-workshop/)
 
 ## Citation
 
