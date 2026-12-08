@@ -51,6 +51,7 @@ Longer term, I want robots that can carry out long, precise physical tasks relia
 <div class="about-section">
 <h2>Recognition &amp; Service</h2>
 
+- Best Presentation Award, Humanoids at the Edge Workshop at IEEE-RAS Humanoids 2026 ([paper](/publications/2026-greenhouse-workshop/))
 - Best Paper Award, Space Robotics Workshop at IEEE/RSJ IROS 2026 ([paper](/publications/2026-space-workshop/))
 - Innovation Award, ALIFE 2024 Virtual Creatures Competition, for Text2Robot
 - Nominee, 2026 Outstanding Postdoc Award, Duke University (24 nominees among 650 postdocs)
