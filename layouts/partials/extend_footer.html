@@ -30,7 +30,8 @@
     v.setAttribute('playsinline','');if(!manual)v.setAttribute('muted','');
     v.preload=manual?'none':'auto';v.poster=img.currentSrc||img.src;
     if(manual||reduce)v.controls=true;
-    v.src=fr.dataset.clip;fr.insertBefore(v,img.nextSibling);
+    var av1=fr.dataset.av1&&v.canPlayType('video/mp4; codecs="av01.0.08M.08"')==='probably';
+    v.src=av1?fr.dataset.av1:fr.dataset.clip;fr.insertBefore(v,img.nextSibling);
     v.addEventListener('playing',function(){fr.classList.add('on');});
     fr._v=v;return v;
   }
@@ -42,6 +43,12 @@
       else if(fr._v&&!fr._v.paused)fr._v.pause();
     });},{rootMargin:'600px 0px'});
     frames.forEach(function(fr){io.observe(fr);});
+    /* embedded PDFs (object[data-pdf]) load only near the viewport */
+    var po=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var o=e.target,n=o.cloneNode(true);
+      n.data=o.dataset.pdf;n.removeAttribute('data-pdf');po.unobserve(o);o.replaceWith(n);
+    });},{rootMargin:'600px 0px'});
+    document.querySelectorAll('object[data-pdf]').forEach(function(o){po.observe(o);});
   }else{frames.forEach(function(fr){if(!fr.classList.contains('manual'))play(video(fr));});}
   /* click-to-play clips (long takes with sound) */
   document.querySelectorAll('.clip-frame.manual .clip-play').forEach(function(b){

@@ -4,7 +4,7 @@
 {{- $file := printf "static%s.jpg" $base -}}
 {{- $w := 0 }}{{ $h := 0 -}}
 {{- if fileExists $file }}{{ with imageConfig $file }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ else }}{{ errorf "clip poster missing: %s" $file }}{{ end -}}
-<div class="clip-frame{{ if .manual }} manual{{ end }}"{{ if not .still }} data-clip="{{ $base }}.mp4"{{ end }}>
+<div class="clip-frame{{ if .manual }} manual{{ end }}"{{ if not .still }} data-clip="{{ $base }}.mp4"{{ if fileExists (printf "static%s.av1.mp4" $base) }} data-av1="{{ $base }}.av1.mp4"{{ end }}{{ end }}>
   <img src="{{ $base }}.jpg" width="{{ $w }}" height="{{ $h }}" alt="{{ .alt }}" decoding="async"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
   {{- with .speed }}<span class="clip-speed">{{ . }}×</span>{{ end }}
   {{- with .quad }}{{ range $i, $t := split . "|" }}<span class="quad-tag q{{ $i }}">{{ $t }}</span>{{ end }}{{ end }}
